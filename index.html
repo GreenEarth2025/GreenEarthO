@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { background: #121212; color: white; font-family: sans-serif; }
+    .task-list { list-style: none; padding: 0; }
+  </style>
+</head>
+<body>
+  <h2>FluxionAIand P MOPURI To-Do</h2>
+  <input id="taskInput" placeholder="Enter task" />
+  <button onclick="addTask()">Add</button>
+  <button onclick="clearTasks()">Clear</button>
+  <ul id="taskList" class="task-list"></ul>
+
+  <script>
+    function addTask() {
+      const input = document.getElementById('taskInput');
+      const task = input.value.trim();
+      if (task) {
+        const li = document.createElement('li');
+        li.textContent = task;
+        document.getElementById('taskList').appendChild(li);
+        input.value = '';
+      }
+    }
+
+    function clearTasks() {
+      document.getElementById('taskList').innerHTML = '';
+    }
+  </script>
+</body>
+</html>
